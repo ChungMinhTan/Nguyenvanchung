@@ -1,0 +1,24 @@
+THIVIỆT  |  HƯỚNG DẪN DÙNG CHUNG CHO MỘT GIÁO VIÊN VÀ CÁC LỚP
+
+1. Chạy trên máy giáo viên
+Cài Node.js 24 từ https://nodejs.org/ và giải nén toàn bộ thư mục.
+Trên Windows, mở thư mục đã giải nén rồi nhấp đúp Khoi_dong.cmd.
+Nhập mật khẩu quản lý riêng từ 12 ký tự. Khi mở lại, cô đặt lại mật khẩu cho phiên máy chủ mới. Dữ liệu vẫn nằm trong tệp thiviet.db.
+Giữ cửa sổ máy chủ mở, truy cập http://localhost:3000 và chọn Giáo viên.
+Trên macOS hoặc Linux, mở Terminal tại thư mục này và chạy
+read -rs TEACHER_PASSWORD
+export TEACHER_PASSWORD
+node server.mjs
+
+2. Tổ chức buổi thi
+• Chọn Lớp học, nhập tên lớp và dán danh sách, mỗi học sinh một dòng. Xuất CSV và gửi riêng mã cá nhân cho từng em. Hai học sinh trùng họ tên vẫn có hai mã riêng.
+• Chọn Tạo đề thi. Nhập tên, chọn lớp, đặt giờ mở, hạn nộp và thời lượng theo giờ trên thiết bị. Chọn loại câu và nhập đáp án. Kiểm tra kỹ trước khi giao. Có thể nhân bản để soạn phiên bản khác.
+• Gửi địa chỉ trang và mã đề cho lớp. Mỗi em nhập mã đề và mã cá nhân. Đồng hồ chạy liên tục từ lúc bấm bắt đầu, kể cả khi rời trang. Đăng nhập lại bằng cùng hai mã để tiếp tục hoặc xem điểm. Mỗi em có một bài cho mỗi đề.
+• Bài được lưu sau khi ngừng nhập khoảng nửa giây. Học sinh cần xem trạng thái Đã lưu trước khi rời trang. Nếu mất mạng, giữ trang mở, kết nối lại và nộp trước hạn. Máy chủ chốt theo bản đã lưu khi hết thời gian, kể cả khi học sinh đóng trình duyệt. Nếu máy chủ đang nghỉ, việc chốt được xử lý vào yêu cầu kế tiếp.
+• Vào Bảng điểm và bấm Cập nhật để xem tiến độ. Chọn Xem bài để chấm tự luận từ 0 đến 1 điểm mỗi câu và viết nhận xét. Điểm tổng bằng 10 nhân tổng điểm từng câu chia số câu. Câu ngắn so khớp văn bản sau khi bỏ khoảng trắng ở hai đầu, bỏ phân biệt hoa thường và coi dấu phẩy như dấu chấm. Các biểu thức tương đương viết khác nhau cần dùng dạng tự luận.
+• Đóng đề sẽ chốt ngay tất cả bài đang làm và cho phép học sinh xem đáp án. Xuất bảng điểm CSV để mở bằng Excel. Đăng xuất sau buổi thi.
+
+3. Dùng trên mạng
+Trong phòng máy cùng mạng nội bộ tin cậy, tìm địa chỉ IPv4 của máy giáo viên bằng ipconfig. Ví dụ nếu địa chỉ là 192.168.1.20, học sinh mở http://192.168.1.20:3000 trên trình duyệt. Mạng phải cho phép các máy truy cập nhau qua cổng 3000. Thử với một máy học sinh trước giờ thi.
+Để học sinh làm tại nhà, cần triển khai thư mục này lên dịch vụ chạy Node.js 24 với HTTPS và ổ đĩa bền vững. Chạy một tiến trình bằng lệnh npm start. Đặt các biến môi trường TEACHER_PASSWORD là mật khẩu bí mật, SECURE_COOKIE=1, DB_PATH=/data/thiviet.db nếu ổ đĩa được gắn ở /data. PORT mặc định là 3000 hoặc do nhà cung cấp cấp. Sau khi triển khai, dùng địa chỉ HTTPS do nhà cung cấp cấp cho cả giáo viên và học sinh. Chỉ đưa các tệp chương trình lên dịch vụ, giữ riêng dữ liệu và mật khẩu.
+Để sao lưu, dừng máy chủ rồi sao chép tệp cơ sở dữ liệu sang nơi riêng tư. Bản này dành cho lớp học quy mô nhỏ, một tài khoản giáo viên. Chưa kiểm thử tải đồng thời cho kỳ thi toàn trường.
